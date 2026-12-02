@@ -6,7 +6,7 @@
 </picture>
 
 <p align="center">
-  <a href="https://github.com/Kirito-1345?tab=repositories"><img alt="Repos" src="https://img.shields.io/badge/repos-explore-cba6f7?style=for-the-badge&labelColor=1e1e2e"></a>
+  <a href="mailto:juliusbruckner44@gmail.com"><img alt="Email" src="https://img.shields.io/badge/email-say_hi-cba6f7?style=for-the-badge&logo=gmail&logoColor=cba6f7&labelColor=1e1e2e"></a>
   <a href="https://github.com/Gerda-Hilft"><img alt="Gerda Hilft" src="https://img.shields.io/badge/Gerda_Hilft-member-fab387?style=for-the-badge&labelColor=1e1e2e"></a>
   <a href="https://github.com/Neko-Game-Studios"><img alt="Neko Game Studios" src="https://img.shields.io/badge/Neko_Game_Studios-member-f5c2e7?style=for-the-badge&labelColor=1e1e2e"></a>
   <img alt="Profile views" src="https://komarev.com/ghpvc/?username=Kirito-1345&style=for-the-badge&color=89b4fa&label=views">
@@ -22,6 +22,7 @@ When I'm not coding, I'm probably tweaking my Windows setup until it looks just 
 - 🤖 Into **local AI**: Ollama, LM Studio, Whisper. Your data stays on your machine
 - 🦀 Learning **Rust** through Tauri desktop apps
 - 🎨 Everything is better in **Catppuccin Mocha**
+- 📫 Want to build something together or just say hi? **[juliusbruckner44@gmail.com](mailto:juliusbruckner44@gmail.com)**
 
 <br>
 
