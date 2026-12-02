@@ -31,19 +31,18 @@ FLAVORS = {
     ),
     "light": dict(  # Catppuccin Latte, word colors deepened for contrast
         base="#eff1f5", mantle="#e6e9ef", crust="#dce0e8", s0="#ccd0da", s1="#bcc0cc",
-        text="#4c4f69", sub="#5c5f77", rosewater="#dc8a78", pink="#c4479f", mauve="#8839ef",
-        red="#d20f39", peach="#d2500a", yellow="#df8e1d", green="#358a24", sky="#0383b5",
-        lavender="#5a6fe0", glow_a=("#8839ef", .16), glow_b=("#1e66f5", .12),
+        text="#4c4f69", sub="#5c5f77", rosewater="#dc8a78", pink="#a8367f", mauve="#8839ef",
+        red="#d20f39", peach="#b0420a", yellow="#df8e1d", green="#2d7a1e", sky="#02709a",
+        lavender="#4a5cc9", glow_a=("#8839ef", .16), glow_b=("#1e66f5", .12),
     ),
 }
 
 TITLE = ("kiri", "@", "neko")
-INFO = [  # (key, key colour, value)
-    ("about", "sky", "I build tools that keep your data on your machine."),
-    ("now", "pink", "CivixX, a map of every place to learn in Leipzig"),
-    ("stack", "lavender", "React, TypeScript, Rust with Tauri, Python"),
+INFO = [  # (key, key colour, value): keep values short, the header is scaled down on phones
+    ("about", "sky", "tools that keep your data local"),
+    ("now", "pink", "CivixX, a map of places to learn"),
+    ("stack", "lavender", "React, TypeScript, Rust, Python"),
     ("crews", "peach", "Gerda Hilft, Neko Game Studios"),
-    ("mail", "green", "juliusbruckner44@gmail.com"),
 ]
 SQUARE_HEX = {"blue": "#89b4fa", "teal": "#94e2d5", "pink": "#f5c2e7",
               "mauve": "#cba6f7", "green": "#a6e3a1", "peach": "#fab387"}
@@ -111,17 +110,17 @@ def header(t, font_uri, rows):
     ix = 390
     info = []
     for i, (k, col, v) in enumerate(INFO):
-        y = 284 + i * 30
+        y = 300 + i * 40
         d = out_start + 0.1 + i * 0.07
-        info.append(f'<g opacity="0"><text x="{ix}" y="{y}" font-size="18.5"><tspan fill="{t[col]}" font-weight="700">{k}</tspan>'
-                    f'<tspan x="{ix + 78}" fill="{t["text"]}">{escape(v)}</tspan></text>'
+        info.append(f'<g opacity="0"><text x="{ix}" y="{y}" font-size="27"><tspan fill="{t[col]}" font-weight="700">{k}</tspan>'
+                    f'<tspan x="{ix + 110}" fill="{t["text"]}">{escape(v)}</tspan></text>'
                     f'<animate attributeName="opacity" to="1" begin="{d:.2f}s" dur="0.01s" fill="freeze"/></g>')
 
-    sy = 284 + len(INFO) * 30 - 6
-    swatches = "".join(f'<rect x="{ix + i*34}" y="{sy}" width="28" height="15" rx="3" fill="{t[c]}"/>'
+    sy = 300 + len(INFO) * 40 - 14
+    swatches = "".join(f'<rect x="{ix + i*40}" y="{sy}" width="32" height="17" rx="3" fill="{t[c]}"/>'
                        for i, c in enumerate(["rosewater", "pink", "mauve", "red", "peach", "yellow", "green", "sky"]))
     ga, gb = t["glow_a"], t["glow_b"]
-    label = "kiri@neko: I build tools that keep your data on your machine."
+    label = "kiri@neko, fastfetch. " + ". ".join(f"{k}: {v}" for k, _, v in INFO) + "."
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{label}">
 <title>{label}</title>
 <defs>

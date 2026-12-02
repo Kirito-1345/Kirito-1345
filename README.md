@@ -2,13 +2,12 @@
 
 <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-    <img alt="kiri@neko: I build tools that keep your data on your machine." src="assets/header-light.svg" width="100%">
+    <img alt="kiri@neko, fastfetch. about: tools that keep your data local. now: CivixX, a map of places to learn. stack: React, TypeScript, Rust, Python. crews: Gerda Hilft, Neko Game Studios." src="assets/header-light.svg" width="100%">
 </picture>
 
 ### Hey, I'm Kiri =^.^=
 
-I build tools that keep your data on your machine: interactive maps, desktop apps with Tauri, and chat windows for local AI.
-When I'm not coding, I'm tweaking my Windows setup until it looks just right.
+Student developer from Leipzig. I like small tools that respect your privacy and desktops that look just right, and I'm usually halfway through tweaking one of the two.
 
 Mail: **[juliusbruckner44@gmail.com](mailto:juliusbruckner44@gmail.com)**
 
@@ -23,20 +22,19 @@ Mail: **[juliusbruckner44@gmail.com](mailto:juliusbruckner44@gmail.com)**
 <img src="assets/sq-pink.svg" width="12" height="12" alt=""> **[win11-config](https://github.com/Kirito-1345/win11-config)**: my Windows 11 setup in Catppuccin Mocha, the same colors as this profile, with a guide to rebuild all of it.<br>
 <sub>Windhawk, YASB, Fluent Flyout, fastfetch</sub>
 
-**With [Gerda Hilft](https://github.com/Gerda-Hilft)**, students fixing tech for students, teachers and parents
-
-<img src="assets/sq-mauve.svg" width="12" height="12" alt=""> **[NotaPerfecta](https://github.com/Gerda-Hilft/NotaPerfecta)**: checks school reports before they get printed. Form rules come first, then a local AI proofreads the free text, right in the PDF.<br>
+<img src="assets/sq-mauve.svg" width="12" height="12" alt=""> **[NotaPerfecta](https://github.com/Gerda-Hilft/NotaPerfecta)**, with [Gerda Hilft](https://github.com/Gerda-Hilft), our student IT company: checks school reports before they get printed. Form rules come first, then a local AI proofreads the free text, right in the PDF.<br>
 <sub>Tauri, Rust, React, Ollama</sub>
 
-**With [Neko Game Studios](https://github.com/Neko-Game-Studios)**, games and side projects with friends
-
-<img src="assets/sq-green.svg" width="12" height="12" alt=""> **[Final Grade: Hacked](https://github.com/Neko-Game-Studios/FinalGradeHacked)**: a text adventure about fixing your grades, by studying or by breaking into the school's system.<br>
+<img src="assets/sq-green.svg" width="12" height="12" alt=""> **[Final Grade: Hacked](https://github.com/Neko-Game-Studios/FinalGradeHacked)**, with [Neko Game Studios](https://github.com/Neko-Game-Studios), my game crew: a text adventure about fixing your grades, by studying or by breaking into the school's system.<br>
 <sub>React, TypeScript, Tailwind CSS</sub>
 
-<img src="assets/sq-peach.svg" width="12" height="12" alt=""> **[Kizuna](https://github.com/Neko-Game-Studios/Kizuna)**: a personal AI agent you text like a friend. I worked on how it uses its tools.<br>
+<img src="assets/sq-peach.svg" width="12" height="12" alt=""> **[Kizuna](https://github.com/Neko-Game-Studios/Kizuna)**, with [Neko Game Studios](https://github.com/Neko-Game-Studios): a personal AI agent you text like a friend. I worked on how it uses its tools.<br>
 <sub>TypeScript, Bun, MCP</sub>
 
 ### Lately
+
+<!-- recent:start (updated automatically by .github/workflows/snake.yml) -->
+<!-- recent:end -->
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Kirito-1345/Kirito-1345/output/snake-dark.svg">
