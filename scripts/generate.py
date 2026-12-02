@@ -1,268 +1,194 @@
 #!/usr/bin/env python3
-"""Generates the profile SVGs (dark = Catppuccin Mocha, light = Catppuccin Latte).
+"""Builds the profile README images, matching kirito-1345.github.io.
 
-Run:  python3 scripts/generate.py   -> writes into ./assets
-Edit PROJECTS / STACK below and re-run to update the cards.
+    pip install fonttools brotli
+    python3 scripts/generate.py      -> writes assets/*.svg
+
+The header is a fastfetch window: the braille cat from scripts/src/ascii.txt
+becomes real dots, and a small subset of the Recursive font (Casual Mono) is
+embedded so the header looks the same on every machine.
+Edit INFO below to change the lines in the header.
 """
-from pathlib import Path
+from base64 import b64encode
 from html import escape
-import textwrap
+from io import BytesIO
+from pathlib import Path
 
-OUT = Path(__file__).resolve().parent.parent / "assets"
+from fontTools.subset import Options, Subsetter
+from fontTools.ttLib import TTFont
+from fontTools.varLib import instancer
+
+ROOT = Path(__file__).resolve().parent
+OUT = ROOT.parent / "assets"
 OUT.mkdir(exist_ok=True)
 
-THEMES = {
+FLAVORS = {
     "dark": dict(  # Catppuccin Mocha
         base="#1e1e2e", mantle="#181825", crust="#11111b", s0="#313244", s1="#45475a",
-        ov="#6c7086", text="#cdd6f4", sub="#a6adc8", mauve="#cba6f7", pink="#f5c2e7",
-        blue="#89b4fa", sapph="#74c7ec", teal="#94e2d5", green="#a6e3a1", yellow="#f9e2af",
-        peach="#fab387", red="#f38ba8", lav="#b4befe", blob=0.35,
+        text="#cdd6f4", sub="#a6adc8", rosewater="#f5e0dc", pink="#f5c2e7", mauve="#cba6f7",
+        red="#f38ba8", peach="#fab387", yellow="#f9e2af", green="#a6e3a1", sky="#89dceb",
+        lavender="#b4befe", glow_a=("#cba6f7", .30), glow_b=("#89b4fa", .20),
     ),
-    "light": dict(  # Catppuccin Latte
+    "light": dict(  # Catppuccin Latte, word colors deepened for contrast
         base="#eff1f5", mantle="#e6e9ef", crust="#dce0e8", s0="#ccd0da", s1="#bcc0cc",
-        ov="#8c8fa1", text="#4c4f69", sub="#6c6f85", mauve="#8839ef", pink="#ea76cb",
-        blue="#1e66f5", sapph="#209fb5", teal="#179299", green="#40a02b", yellow="#df8e1d",
-        peach="#fe640b", red="#d20f39", lav="#7287fd", blob=0.22,
+        text="#4c4f69", sub="#5c5f77", rosewater="#dc8a78", pink="#c4479f", mauve="#8839ef",
+        red="#d20f39", peach="#d2500a", yellow="#df8e1d", green="#358a24", sky="#0383b5",
+        lavender="#5a6fe0", glow_a=("#8839ef", .16), glow_b=("#1e66f5", .12),
     ),
 }
 
-SANS = "'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Inter, Arial, sans-serif"
-MONO = "'JetBrains Mono', 'Cascadia Code', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
+TITLE = ("kiri", "@", "neko")
+INFO = [  # (key, key colour, value)
+    ("about", "sky", "I build tools that keep your data on your machine."),
+    ("now", "pink", "CivixX, a map of every place to learn in Leipzig"),
+    ("stack", "lavender", "React, TypeScript, Rust with Tauri, Python"),
+    ("crews", "peach", "Gerda Hilft, Neko Game Studios"),
+    ("web", "mauve", "kirito-1345.github.io"),
+    ("mail", "green", "juliusbruckner44@gmail.com"),
+]
+SQUARE_HEX = {"blue": "#89b4fa", "teal": "#94e2d5", "pink": "#f5c2e7",
+              "mauve": "#cba6f7", "green": "#a6e3a1", "peach": "#fab387"}
 
 
-def svg(w, h, body, label):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
-            f'role="img" aria-label="{escape(label)}">\n<title>{escape(label)}</title>\n{body}\n</svg>\n')
+def font_data_uri():
+    """Casual Mono instance of Recursive, subset to the characters the header uses."""
+    font = TTFont(ROOT / "src" / "recursive.woff2", lazy=False)
+    font = instancer.instantiateVariableFont(font, {"MONO": 1, "CASL": 1, "slnt": 0, "CRSV": 0.5, "wght": (400, 800)})
+    tmp = BytesIO()
+    font.save(tmp)
+    tmp.seek(0)
+    font = TTFont(tmp)  # reload: subsetting an in-memory instance trips over lazy tables
+    text = "".join(TITLE) + "".join(k + v for k, _, v in INFO) + "~fastfetchTerminal"
+    opts = Options()
+    opts.flavor = "woff2"
+    opts.layout_features = ["kern", "liga", "calt"]
+    sub = Subsetter(opts)
+    sub.populate(text=text)
+    sub.subset(font)
+    buf = BytesIO()
+    font.flavor = "woff2"
+    font.save(buf)
+    return "data:font/woff2;base64," + b64encode(buf.getvalue()).decode()
 
 
-# ---------------------------------------------------------------- header
-def header(t):
-    W, H = 1200, 340
-    lines = [  # (prompt-command, output, output colour key)
-        ("whoami", "kirito  // dev, tinkerer, ricer", "text"),
-        ("cat interests.txt", "local AI · maps · desktop apps · win11", "teal"),
-        ("ls ~/projects", "CivixX  NotaPerfecta  local-ai-chat", "blue"),
-        ("echo $MOOD", "=^.^=  shipping things", "pink"),
-    ]
-    tx, ty = 650, 40  # terminal window origin
-    tw, th = 500, 262
-    term = []
-    t0 = 0.6
-    for i, (cmd, out, col) in enumerate(lines):
-        y = ty + 68 + i * 40
-        cw = (len(cmd) + 4) * 8.6
-        dur = max(0.35, len(cmd) * 0.055)
-        term.append(
-            f'<clipPath id="c{i}"><rect x="{tx+24}" y="{y-16}" height="22" width="0">'
-            f'<animate attributeName="width" from="0" to="{cw:.0f}" begin="{t0:.2f}s" dur="{dur:.2f}s" fill="freeze"/>'
-            f'</rect></clipPath>'
-            f'<text x="{tx+24}" y="{y}" clip-path="url(#c{i})" class="mono" font-size="14.5">'
-            f'<tspan fill="{t["mauve"]}">~</tspan> <tspan fill="{t["green"]}">❯</tspan> '
-            f'<tspan fill="{t["text"]}">{escape(cmd)}</tspan></text>'
-            f'<text x="{tx+24}" y="{y+19}" class="mono" font-size="13.5" fill="{t[col]}" opacity="0">{escape(out)}'
-            f'<animate attributeName="opacity" from="0" to="1" begin="{t0+dur+0.15:.2f}s" dur="0.25s" fill="freeze"/></text>'
-        )
-        t0 += dur + 0.75
-    cy = ty + 68 + len(lines) * 40
-    term.append(
-        f'<text x="{tx+24}" y="{cy}" class="mono" font-size="14.5" opacity="0">'
-        f'<tspan fill="{t["mauve"]}">~</tspan> <tspan fill="{t["green"]}">❯</tspan>'
-        f'<animate attributeName="opacity" from="0" to="1" begin="{t0:.2f}s" dur="0.1s" fill="freeze"/></text>'
-        f'<rect x="{tx+58}" y="{cy-13}" width="9" height="17" fill="{t["text"]}" opacity="0">'
-        f'<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.01;0.5;0.51" dur="1.05s" begin="{t0:.2f}s" repeatCount="indefinite"/></rect>'
-    )
+def braille_rows():
+    """Returns dot rows [(y, [x, ...]), ...] from the fastfetch braille logo."""
+    bits = [(0x01, 0, 0), (0x02, 0, 1), (0x04, 0, 2), (0x40, 0, 3),
+            (0x08, 1, 0), (0x10, 1, 1), (0x20, 1, 2), (0x80, 1, 3)]
+    dots = []
+    for row, line in enumerate((ROOT / "src" / "ascii.txt").read_text(encoding="utf-8").splitlines()):
+        for col, ch in enumerate(line.replace("$3", "")):
+            if 0x2800 <= ord(ch) <= 0x28FF:
+                v = ord(ch) - 0x2800
+                dots += [(col * 2 + dx, row * 4 + dy) for bit, dx, dy in bits if v & bit]
+    mx, my = min(x for x, _ in dots), min(y for _, y in dots)
+    rows = {}
+    for x, y in dots:
+        rows.setdefault(y - my, []).append(x - mx)
+    return sorted(rows.items())
 
-    body = f'''<defs>
-  <linearGradient id="name" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="{t["mauve"]}"/><stop offset="0.5" stop-color="{t["pink"]}"/><stop offset="1" stop-color="{t["blue"]}"/>
-    <animateTransform attributeName="gradientTransform" type="translate" values="-0.25 0;0.25 0;-0.25 0" dur="9s" repeatCount="indefinite"/>
-  </linearGradient>
-  <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="55"/></filter>
-  <filter id="shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="{t["crust"]}" flood-opacity="0.55"/></filter>
-  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="{t["s1"]}" opacity="0.55"/></pattern>
-  <clipPath id="frame"><rect width="{W}" height="{H}" rx="22"/></clipPath>
+
+def chevron(x, y, color):
+    return (f'<path d="M{x} {y-6} l6 5.5 l-6 5.5" fill="none" stroke="{color}" stroke-width="2.4" '
+            f'stroke-linecap="round" stroke-linejoin="round"/>')
+
+
+def header(t, font_uri, rows):
+    W, H = 1200, 540
+    tx, ty, tw, th = 40, 36, 1120, 468
+    bx = tx + 44
+    type_start, type_dur = 0.3, 0.45
+    out_start = type_start + type_dur + 0.15
+    done = out_start + 0.6
+
+    S = 6.4  # dot pitch of the logo
+    lx, ly = bx, 150
+    logo = []
+    for y, xs in rows:
+        d = out_start + y * 0.012
+        circles = "".join(f'<circle cx="{lx + x*S + S/2:.1f}" cy="{ly + y*S + S/2:.1f}" r="2.35"/>' for x in xs)
+        logo.append(f'<g opacity="0">{circles}<animate attributeName="opacity" to="1" begin="{d:.2f}s" dur="0.2s" fill="freeze"/></g>')
+
+    ix = 390
+    info = []
+    for i, (k, col, v) in enumerate(INFO):
+        y = 284 + i * 30
+        d = out_start + 0.1 + i * 0.07
+        info.append(f'<g opacity="0"><text x="{ix}" y="{y}" font-size="18.5"><tspan fill="{t[col]}" font-weight="700">{k}</tspan>'
+                    f'<tspan x="{ix + 78}" fill="{t["text"]}">{escape(v)}</tspan></text>'
+                    f'<animate attributeName="opacity" to="1" begin="{d:.2f}s" dur="0.01s" fill="freeze"/></g>')
+
+    sy = 284 + len(INFO) * 30 - 6
+    swatches = "".join(f'<rect x="{ix + i*34}" y="{sy}" width="28" height="15" rx="3" fill="{t[c]}"/>'
+                       for i, c in enumerate(["rosewater", "pink", "mauve", "red", "peach", "yellow", "green", "sky"]))
+    ga, gb = t["glow_a"], t["glow_b"]
+    label = "kiri@neko: I build tools that keep your data on your machine."
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{label}">
+<title>{label}</title>
+<defs>
   <style>
-    .mono {{ font-family: {MONO}; }}
-    .sans {{ font-family: {SANS}; }}
-    @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} }}
+    @font-face {{ font-family: "RecCasual"; src: url({font_uri}) format("woff2"); font-weight: 400 800; }}
+    text {{ font-family: "RecCasual", "Cascadia Code", Consolas, Menlo, monospace; }}
   </style>
+  <radialGradient id="ga"><stop offset="0" stop-color="{ga[0]}" stop-opacity="{ga[1]}"/><stop offset="1" stop-color="{ga[0]}" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gb"><stop offset="0" stop-color="{gb[0]}" stop-opacity="{gb[1]}"/><stop offset="1" stop-color="{gb[0]}" stop-opacity="0"/></radialGradient>
+  <clipPath id="frame"><rect width="{W}" height="{H}" rx="20"/></clipPath>
+  <clipPath id="typed"><rect x="{bx + 36}" y="{ty + 58}" height="32" width="0"><animate attributeName="width" to="130" begin="{type_start}s" dur="{type_dur}s" fill="freeze"/></rect></clipPath>
+  <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#11111b" flood-opacity="0.35"/></filter>
 </defs>
 <g clip-path="url(#frame)">
   <rect width="{W}" height="{H}" fill="{t["base"]}"/>
-  <rect width="{W}" height="{H}" fill="url(#dots)"/>
-  <g filter="url(#blur)" opacity="{t["blob"]}">
-    <circle cx="180" cy="80" r="150" fill="{t["mauve"]}"><animate attributeName="cx" values="180;300;180" dur="14s" repeatCount="indefinite"/></circle>
-    <circle cx="520" cy="300" r="130" fill="{t["blue"]}"><animate attributeName="cy" values="300;220;300" dur="11s" repeatCount="indefinite"/></circle>
-    <circle cx="1050" cy="60" r="140" fill="{t["pink"]}"><animate attributeName="cx" values="1050;930;1050" dur="16s" repeatCount="indefinite"/></circle>
-    <circle cx="900" cy="330" r="110" fill="{t["teal"]}"/>
+  <ellipse cx="150" cy="60" rx="520" ry="360" fill="url(#ga)"/>
+  <ellipse cx="1120" cy="200" rx="460" ry="340" fill="url(#gb)"/>
+
+  <g filter="url(#sh)"><rect x="{tx}" y="{ty}" width="{tw}" height="{th}" rx="14" fill="{t["mantle"]}" fill-opacity="0.86" stroke="{t["s1"]}" stroke-opacity="0.7"/></g>
+  <path d="M{tx} {ty+14} a14 14 0 0 1 14 -14 h{tw-28} a14 14 0 0 1 14 14 v26 h-{tw} z" fill="{t["crust"]}" fill-opacity="0.75"/>
+  <path d="M{tx} {ty+14} a14 14 0 0 1 14 -14 h106 v40 h-120 z" fill="{t["mantle"]}"/>
+  <text x="{tx+20}" y="{ty+26}" font-size="14" fill="{t["sub"]}">Terminal</text>
+  <g stroke="{t["sub"]}" stroke-width="1.4" fill="none">
+    <path d="M{tx+tw-128} {ty+20} h11"/><rect x="{tx+tw-82}" y="{ty+14}" width="11" height="11"/>
+    <path d="M{tx+tw-36} {ty+14} l11 11 M{tx+tw-25} {ty+14} l-11 11"/>
   </g>
 
-  <!-- left: identity -->
-  <g class="sans">
-    <rect x="70" y="66" width="168" height="30" rx="15" fill="{t["s0"]}" opacity="0.85"/>
-    <circle cx="90" cy="81" r="5" fill="{t["green"]}"><animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/></circle>
-    <text x="104" y="86" class="mono" font-size="13" fill="{t["sub"]}">@Kirito-1345</text>
-    <text x="66" y="178" font-size="92" font-weight="800" letter-spacing="-3" fill="url(#name)">Kirito</text>
-    <text x="72" y="222" font-size="22" fill="{t["text"]}">Building apps, maps &amp; local-AI tools.</text>
-    <text x="72" y="254" font-size="16" fill="{t["sub"]}">Student dev · React · TypeScript · Rust/Tauri · Python</text>
-    <g transform="translate(72 278)">
-      <rect width="10" height="10" rx="2" fill="{t["mauve"]}"/><rect x="16" width="10" height="10" rx="2" fill="{t["pink"]}"/>
-      <rect x="32" width="10" height="10" rx="2" fill="{t["peach"]}"/><rect x="48" width="10" height="10" rx="2" fill="{t["yellow"]}"/>
-      <rect x="64" width="10" height="10" rx="2" fill="{t["green"]}"/><rect x="80" width="10" height="10" rx="2" fill="{t["teal"]}"/>
-      <rect x="96" width="10" height="10" rx="2" fill="{t["blue"]}"/><rect x="112" width="10" height="10" rx="2" fill="{t["lav"]}"/>
-    </g>
+  <text x="{bx}" y="{ty+82}" font-size="18.5" fill="{t["mauve"]}">~</text>
+  {chevron(bx + 20, ty + 76, t["green"])}
+  <text x="{bx + 38}" y="{ty+82}" font-size="18.5" fill="{t["text"]}" clip-path="url(#typed)">fastfetch</text>
+
+  <g fill="{t["pink"]}">{"".join(logo)}</g>
+
+  <g opacity="0">
+    <text x="{ix - 4}" y="226" font-size="78" font-weight="800" letter-spacing="-1"><tspan fill="{t["pink"]}">{TITLE[0]}</tspan><tspan fill="{t["text"]}">{TITLE[1]}</tspan><tspan fill="{t["sky"]}">{TITLE[2]}</tspan></text>
+    <path d="M{ix} 248 h{9*46}" stroke="{t["s1"]}" stroke-width="2.5" stroke-dasharray="28 18"/>
+    <animate attributeName="opacity" to="1" begin="{out_start:.2f}s" dur="0.01s" fill="freeze"/>
   </g>
+  {"".join(info)}
+  <g opacity="0">{swatches}<animate attributeName="opacity" to="1" begin="{out_start + 0.55:.2f}s" dur="0.01s" fill="freeze"/></g>
 
-  <!-- right: terminal -->
-  <g filter="url(#shadow)">
-    <rect x="{tx}" y="{ty}" width="{tw}" height="{th}" rx="14" fill="{t["mantle"]}" stroke="{t["s0"]}"/>
+  <g opacity="0">
+    <text x="{bx}" y="{ty+th-32}" font-size="18.5" fill="{t["mauve"]}">~</text>
+    {chevron(bx + 20, ty + th - 38, t["green"])}
+    <rect x="{bx + 38}" y="{ty+th-50}" width="11" height="22" fill="{t["text"]}">
+      <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1.05s" begin="{done:.2f}s" repeatCount="indefinite"/>
+    </rect>
+    <animate attributeName="opacity" to="1" begin="{done:.2f}s" dur="0.01s" fill="freeze"/>
   </g>
-  <path d="M{tx} {ty+14} a14 14 0 0 1 14 -14 h{tw-28} a14 14 0 0 1 14 14 v20 h-{tw} z" fill="{t["crust"]}"/>
-  <circle cx="{tx+22}" cy="{ty+17}" r="6" fill="{t["red"]}"/>
-  <circle cx="{tx+42}" cy="{ty+17}" r="6" fill="{t["yellow"]}"/>
-  <circle cx="{tx+62}" cy="{ty+17}" r="6" fill="{t["green"]}"/>
-  <text x="{tx+tw/2}" y="{ty+22}" text-anchor="middle" class="mono" font-size="12" fill="{t["ov"]}">kirito@neko: ~</text>
-  {"".join(term)}
-</g>'''
-    return svg(W, H, body, "Kirito: building apps, maps and local-AI tools")
+</g>
+</svg>
+'''
 
 
-# ---------------------------------------------------------------- stack
-STACK = [
-    ("Frontend", "mauve", ["React", "TypeScript", "JavaScript", "Vite", "Tailwind CSS", "Leaflet", "HTML/CSS"]),
-    ("Desktop & Runtime", "peach", ["Rust", "Tauri", "Bun", "Node.js", "Express", "Convex"]),
-    ("Local AI", "teal", ["Python", "Ollama", "LM Studio", "Whisper", "Gradio", "MCP"]),
-    ("Tinkering", "blue", ["Windows 11 ricing", "Windhawk", "YASB", "Android / Samsung", "Bash", "GitHub Actions"]),
-]
+def square(color):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14">'
+            f'<rect x="1" y="1" width="12" height="12" rx="3" fill="{color}"/></svg>\n')
 
 
-def stack(t):
-    W = 1200
-    rowh, top = 58, 26
-    H = top + len(STACK) * rowh + 10
-    parts = []
-    for r, (label, col, items) in enumerate(STACK):
-        y = top + r * rowh
-        parts.append(f'<rect x="24" y="{y}" width="4" height="34" rx="2" fill="{t[col]}"/>')
-        parts.append(f'<text x="40" y="{y+22}" class="sans" font-size="15" font-weight="700" fill="{t["text"]}">{escape(label)}</text>')
-        x = 230
-        for j, it in enumerate(items):
-            w = len(it) * 7.9 + 40
-            parts.append(
-                f'<g>'
-                f'<rect x="{x}" y="{y}" width="{w:.0f}" height="34" rx="17" fill="{t["mantle"]}" stroke="{t["s0"]}"/>'
-                f'<circle cx="{x+17}" cy="{y+17}" r="4.5" fill="{t[col]}"/>'
-                f'<text x="{x+29}" y="{y+22}" class="mono" font-size="13" fill="{t["sub"]}">{escape(it)}</text></g>'
-            )
-            x += w + 10
-    body = f'''<style>.mono {{ font-family: {MONO}; }} .sans {{ font-family: {SANS}; }}</style>
-<rect width="{W}" height="{H}" rx="18" fill="{t["base"]}" stroke="{t["s0"]}"/>
-{"".join(parts)}'''
-    return svg(W, H, body, "Tech stack: " + ", ".join(i for _, _, its in STACK for i in its))
-
-
-# ---------------------------------------------------------------- project cards
-PROJECTS = [
-    dict(slug="civixx", name="CivixX", repo="Kirito-1345/CivixX", col="blue", glyph="map",
-         desc="Interactive map of schools, universities, libraries and daycares around Leipzig: search, filters, routing, favourites, shareable URL state. No tracking, no cookies.",
-         tags=["React", "Leaflet", "OSRM"], lang=("JavaScript", "yellow")),
-    dict(slug="notaperfecta", name="NotaPerfecta", repo="Gerda-Hilft/NotaPerfecta", col="mauve", glyph="ai",
-         desc="Desktop app that proofreads Saxon school reports: rule-based form checks plus a local AI spell check via Ollama, with in-PDF highlights and corrected export.",
-         tags=["Tauri", "Rust", "Ollama"], lang=("TypeScript", "blue")),
-    dict(slug="local-ai-chat", name="local-ai-chat", repo="Kirito-1345/local-ai-chat", col="teal", glyph="chat",
-         desc="Multimodal chat frontend for LM Studio: streaming replies, image uploads and local speech-to-text with Whisper. Runs fully on your own machine.",
-         tags=["Gradio", "Whisper", "LM Studio"], lang=("Python", "sapph")),
-    dict(slug="win11-config", name="win11-config", repo="Kirito-1345/win11-config", col="pink", glyph="win",
-         desc="A glass-style Windows 11 rice in Catppuccin Mocha: Windhawk mods, YASB status bar, Fluent Flyout, fastfetch, cursors and wallpapers.",
-         tags=["Catppuccin", "Windhawk", "YASB"], lang=("Config", "pink")),
-    dict(slug="final-grade-hacked", name="Final Grade: Hacked", repo="Neko-Game-Studios/FinalGradeHacked", col="green", glyph="term",
-         desc="Branching text adventure about a student trying to fix their grades, from studying to breaking into the school system, with a fake hacking terminal.",
-         tags=["React", "Tailwind", "Game"], lang=("TypeScript", "blue")),
-    dict(slug="kizuna", name="Kizuna", repo="Neko-Game-Studios/Kizuna", col="peach", glyph="agent",
-         desc="Personal AI agent you can text: an interaction agent dispatches tasks to execution agents that use MCP integrations. Contributor at Neko Game Studios.",
-         tags=["Agents", "MCP", "Bun"], lang=("TypeScript", "blue")),
-]
-
-
-def glyph(kind, x, y, c, t):
-    """Tiny line icons, 28x28 box."""
-    s = f'fill="none" stroke="{c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'
-    g = {
-        "map": f'<path d="M{x+4} {y+7} l7 -3 l7 3 l7 -3 v17 l-7 3 l-7 -3 l-7 3 z M{x+11} {y+4} v17 M{x+18} {y+7} v17" {s}/>',
-        "ai": f'<rect x="{x+6}" y="{y+6}" width="16" height="16" rx="3" {s}/><path d="M{x+11} {y+2} v4 M{x+17} {y+2} v4 M{x+11} {y+22} v4 M{x+17} {y+22} v4 M{x+2} {y+11} h4 M{x+2} {y+17} h4 M{x+22} {y+11} h4 M{x+22} {y+17} h4" {s}/><circle cx="{x+14}" cy="{y+14}" r="3" fill="{c}"/>',
-        "chat": f'<path d="M{x+4} {y+6} h20 a2 2 0 0 1 2 2 v11 a2 2 0 0 1 -2 2 h-12 l-6 5 v-5 h-2 a2 2 0 0 1 -2 -2 v-11 a2 2 0 0 1 2 -2 z" {s}/><path d="M{x+9} {y+13} h0 M{x+14} {y+13} h0 M{x+19} {y+13} h0" stroke="{c}" stroke-width="3" stroke-linecap="round"/>',
-        "win": f'<rect x="{x+4}" y="{y+4}" width="9" height="9" rx="1.5" {s}/><rect x="{x+16}" y="{y+4}" width="9" height="9" rx="1.5" {s}/><rect x="{x+4}" y="{y+16}" width="9" height="9" rx="1.5" {s}/><rect x="{x+16}" y="{y+16}" width="9" height="9" rx="1.5" {s}/>',
-        "term": f'<rect x="{x+3}" y="{y+5}" width="22" height="18" rx="3" {s}/><path d="M{x+8} {y+11} l4 3 l-4 3 M{x+14} {y+18} h6" {s}/>',
-        "agent": f'<circle cx="{x+14}" cy="{y+7}" r="3.5" {s}/><circle cx="{x+6}" cy="{y+21}" r="3.5" {s}/><circle cx="{x+22}" cy="{y+21}" r="3.5" {s}/><path d="M{x+12} {y+10} l-4 8 M{x+16} {y+10} l4 8 M{x+10} {y+21} h8" {s}/>',
-    }
-    return g[kind]
-
-
-def card(p, t):
-    W, H = 600, 230
-    c = t[p["col"]]
-    lines = textwrap.wrap(p["desc"], 64)[:3]
-    desc = "".join(f'<tspan x="32" dy="{0 if i == 0 else 22}">{escape(l)}</tspan>' for i, l in enumerate(lines))
-    chips, x = [], 32
-    for tag in p["tags"]:
-        w = len(tag) * 7.6 + 24
-        chips.append(f'<rect x="{x}" y="182" width="{w:.0f}" height="26" rx="13" fill="{c}" fill-opacity="0.14" stroke="{c}" stroke-opacity="0.45"/>'
-                     f'<text x="{x + w/2:.0f}" y="199.5" text-anchor="middle" class="mono" font-size="12.5" fill="{c}">{escape(tag)}</text>')
-        x += w + 8
-    lname, lcol = p["lang"]
-    body = f'''<defs>
-  <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{c}" stop-opacity="0.18"/><stop offset="0.55" stop-color="{c}" stop-opacity="0"/></linearGradient>
-  <style>.mono {{ font-family: {MONO}; }} .sans {{ font-family: {SANS}; }}</style>
-</defs>
-<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="18" fill="{t["mantle"]}" stroke="{t["s0"]}" stroke-width="1.5"/>
-<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="18" fill="url(#g)"/>
-<rect x="32" y="1" width="64" height="4" rx="2" fill="{c}"/>
-<rect x="32" y="30" width="44" height="44" rx="12" fill="{c}" fill-opacity="0.14"/>
-{glyph(p["glyph"], 40, 38, c, t)}
-<text x="92" y="52" class="sans" font-size="23" font-weight="700" fill="{t["text"]}">{escape(p["name"])}</text>
-<text x="92" y="72" class="mono" font-size="12.5" fill="{t["ov"]}">{escape(p["repo"])}</text>
-<path d="M{W-48} 46 l10 -10 M{W-46} 36 h8 v8" fill="none" stroke="{t["ov"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="32" y="110" class="sans" font-size="15" fill="{t["sub"]}">{desc}</text>
-{"".join(chips)}
-<circle cx="{W-118}" cy="195" r="6" fill="{t[lcol]}"/>
-<text x="{W-106}" y="200" class="sans" font-size="13.5" fill="{t["sub"]}">{escape(lname)}</text>'''
-    return svg(W, H, body, f'{p["name"]}: {p["desc"]}')
-
-
-# ---------------------------------------------------------------- section titles & footer
-def title(text, sub, t, col):
-    W, H = 1200, 70
-    body = f'''<style>.mono {{ font-family: {MONO}; }} .sans {{ font-family: {SANS}; }}</style>
-<text x="4" y="40" class="mono" font-size="20" fill="{t[col]}">❯</text>
-<text x="30" y="40"><tspan class="sans" font-size="26" font-weight="800" fill="{t["text"]}">{escape(text)}</tspan><tspan class="mono" font-size="14" fill="{t["ov"]}" dx="16">{escape(sub)}</tspan></text>
-<rect x="4" y="56" width="1192" height="2" rx="1" fill="{t["s0"]}"/>
-<rect x="4" y="56" width="0" height="2" rx="1" fill="{t[col]}"><animate attributeName="width" from="0" to="140" begin="0.2s" dur="0.9s" fill="freeze"/></rect>'''
-    return svg(W, H, body, text)
-
-
-def footer(t):
-    W, H = 1200, 120
-    body = f'''<style>.mono {{ font-family: {MONO}; }}</style>
-<path d="M0 50 C 200 10, 400 90, 600 50 S 1000 10, 1200 50 V120 H0 Z" fill="{t["mauve"]}" opacity="0.12">
-  <animate attributeName="d" dur="10s" repeatCount="indefinite"
-    values="M0 50 C 200 10, 400 90, 600 50 S 1000 10, 1200 50 V120 H0 Z;M0 50 C 200 90, 400 10, 600 50 S 1000 90, 1200 50 V120 H0 Z;M0 50 C 200 10, 400 90, 600 50 S 1000 10, 1200 50 V120 H0 Z"/>
-</path>
-<path d="M0 70 C 250 40, 450 100, 700 70 S 1050 40, 1200 70 V120 H0 Z" fill="{t["blue"]}" opacity="0.10"/>
-<text x="600" y="100" text-anchor="middle" class="mono" font-size="15" fill="{t["sub"]}">=^.^=  thanks for stopping by</text>'''
-    return svg(W, H, body, "Thanks for stopping by")
-
-
-SECTIONS = [("projects", "Featured projects", "~/projects", "mauve"),
-            ("stack", "Tech stack", "what I build with", "teal"),
-            ("orgs", "Crews", "where I build with others", "peach"),
-            ("activity", "Activity", "contribution graph, eaten by a snake", "green")]
-
-for name, t in THEMES.items():
-    (OUT / f"header-{name}.svg").write_text(header(t))
-    (OUT / f"stack-{name}.svg").write_text(stack(t))
-    (OUT / f"footer-{name}.svg").write_text(footer(t))
-    for slug, text, sub, col in SECTIONS:
-        (OUT / f"title-{slug}-{name}.svg").write_text(title(text, sub, t, col))
-    for p in PROJECTS:
-        (OUT / f"card-{p['slug']}-{name}.svg").write_text(card(p, t))
-print("wrote", len(list(OUT.glob("*.svg"))), "SVGs to", OUT)
+if __name__ == "__main__":
+    for old in OUT.glob("*.svg"):
+        old.unlink()
+    uri, rows = font_data_uri(), braille_rows()
+    for name, t in FLAVORS.items():
+        (OUT / f"header-{name}.svg").write_text(header(t, uri, rows), encoding="utf-8")
+    for c, hexv in SQUARE_HEX.items():
+        (OUT / f"sq-{c}.svg").write_text(square(hexv), encoding="utf-8")
+    for f in sorted(OUT.glob("*.svg")):
+        print(f"{f.name:22} {f.stat().st_size // 1024:>4} KB")

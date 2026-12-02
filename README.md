@@ -1,92 +1,49 @@
-<!-- Profile README for github.com/Kirito-1345 · regenerate the SVGs with: python3 scripts/generate.py -->
+<!-- Profile README for github.com/Kirito-1345. Regenerate the header with: python3 scripts/generate.py -->
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img alt="Kirito: building apps, maps and local-AI tools" src="assets/header-light.svg" width="100%">
-</picture>
+<a href="https://kirito-1345.github.io">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+    <img alt="kiri@neko: I build tools that keep your data on your machine." src="assets/header-light.svg" width="100%">
+  </picture>
+</a>
 
-<p align="center">
-  <a href="mailto:juliusbruckner44@gmail.com"><img alt="Email" src="https://img.shields.io/badge/email-say_hi-cba6f7?style=for-the-badge&logo=gmail&logoColor=cba6f7&labelColor=1e1e2e"></a>
-  <a href="https://github.com/Gerda-Hilft"><img alt="Gerda Hilft" src="https://img.shields.io/badge/Gerda_Hilft-member-fab387?style=for-the-badge&labelColor=1e1e2e"></a>
-  <a href="https://github.com/Neko-Game-Studios"><img alt="Neko Game Studios" src="https://img.shields.io/badge/Neko_Game_Studios-member-f5c2e7?style=for-the-badge&labelColor=1e1e2e"></a>
-  <img alt="Profile views" src="https://komarev.com/ghpvc/?username=Kirito-1345&style=for-the-badge&color=89b4fa&label=views">
-</p>
+### Hey, I'm Kiri =^.^=
 
-### Hey, I'm Kirito =^.^=
+I build tools that keep your data on your machine: interactive maps, desktop apps with Tauri, and chat windows for local AI.
+When I'm not coding, I'm tweaking my Windows setup until it looks just right.
 
-I'm a student developer who likes building **useful tools that run locally and respect privacy**.
-Right now that means interactive maps, desktop apps with Tauri, and chat frontends for local LLMs.
-When I'm not coding, I'm probably tweaking my Windows setup until it looks just right.
+Website: **[kirito-1345.github.io](https://kirito-1345.github.io)**<br>
+Mail: **[juliusbruckner44@gmail.com](mailto:juliusbruckner44@gmail.com)**
 
-- 🗺️ Building **CivixX**, a map of every place to learn in and around Leipzig
-- 🤖 Into **local AI**: Ollama, LM Studio, Whisper. Your data stays on your machine
-- 🦀 Learning **Rust** through Tauri desktop apps
-- 🎨 Everything is better in **Catppuccin Mocha**
-- 📫 Want to build something together or just say hi? **[juliusbruckner44@gmail.com](mailto:juliusbruckner44@gmail.com)**
+### Things I've built
 
-<br>
+**On my own**
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/title-projects-dark.svg">
-  <img alt="Featured projects" src="assets/title-projects-light.svg" width="100%">
-</picture>
+<img src="assets/sq-blue.svg" width="12" height="12" alt=""> **[CivixX](https://github.com/Kirito-1345/CivixX)**: an interactive map of every place to learn in and around Leipzig. Search an address, get a route, share the exact view as a link. No tracking, no cookies.<br>
+<sub>React, Leaflet, OpenStreetMap</sub>
 
-<p align="center">
-  <a href="https://github.com/Kirito-1345/CivixX"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-civixx-dark.svg"><img alt="CivixX" src="assets/card-civixx-light.svg" width="49%"></picture></a>
-  <a href="https://github.com/Gerda-Hilft/NotaPerfecta"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-notaperfecta-dark.svg"><img alt="NotaPerfecta" src="assets/card-notaperfecta-light.svg" width="49%"></picture></a>
-  <a href="https://github.com/Kirito-1345/local-ai-chat"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-local-ai-chat-dark.svg"><img alt="local-ai-chat" src="assets/card-local-ai-chat-light.svg" width="49%"></picture></a>
-  <a href="https://github.com/Kirito-1345/win11-config"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-win11-config-dark.svg"><img alt="win11-config" src="assets/card-win11-config-light.svg" width="49%"></picture></a>
-  <a href="https://github.com/Neko-Game-Studios/FinalGradeHacked"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-final-grade-hacked-dark.svg"><img alt="Final Grade: Hacked" src="assets/card-final-grade-hacked-light.svg" width="49%"></picture></a>
-  <a href="https://github.com/Neko-Game-Studios/Kizuna"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-kizuna-dark.svg"><img alt="Kizuna" src="assets/card-kizuna-light.svg" width="49%"></picture></a>
-</p>
+<img src="assets/sq-teal.svg" width="12" height="12" alt=""> **[local-ai-chat](https://github.com/Kirito-1345/local-ai-chat)**: a chat window for the language models on your own computer. Talk to it, drop in images, and nothing leaves your machine.<br>
+<sub>Python, Gradio, LM Studio, Whisper</sub>
 
-<br>
+<img src="assets/sq-pink.svg" width="12" height="12" alt=""> **[win11-config](https://github.com/Kirito-1345/win11-config)**: my Windows 11 setup in Catppuccin Mocha, the same colors as this page, with a guide to rebuild all of it.<br>
+<sub>Windhawk, YASB, Fluent Flyout, fastfetch</sub>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/title-stack-dark.svg">
-  <img alt="Tech stack" src="assets/title-stack-light.svg" width="100%">
-</picture>
+**With [Gerda Hilft](https://github.com/Gerda-Hilft)**, students fixing tech for students, teachers and parents
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
-  <img alt="Tech stack: React, TypeScript, Vite, Tailwind, Leaflet, Rust, Tauri, Bun, Node.js, Python, Ollama, LM Studio, Whisper, Gradio, Windows 11 ricing" src="assets/stack-light.svg" width="100%">
-</picture>
+<img src="assets/sq-mauve.svg" width="12" height="12" alt=""> **[NotaPerfecta](https://github.com/Gerda-Hilft/NotaPerfecta)**: checks school reports before they get printed. Form rules come first, then a local AI proofreads the free text, right in the PDF.<br>
+<sub>Tauri, Rust, React, Ollama</sub>
 
-<br><br>
+**With [Neko Game Studios](https://github.com/Neko-Game-Studios)**, games and side projects with friends
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/title-orgs-dark.svg">
-  <img alt="Crews" src="assets/title-orgs-light.svg" width="100%">
-</picture>
+<img src="assets/sq-green.svg" width="12" height="12" alt=""> **[Final Grade: Hacked](https://github.com/Neko-Game-Studios/FinalGradeHacked)**: a text adventure about fixing your grades, by studying or by breaking into the school's system.<br>
+<sub>React, TypeScript, Tailwind CSS</sub>
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/Gerda-Hilft"><img src="https://github.com/Gerda-Hilft.png?size=96" width="48" align="left" alt="Gerda Hilft avatar"></a>
-      <b><a href="https://github.com/Gerda-Hilft">Gerda Hilft</a></b><br>
-      <sub>Student-run IT support company: tech help for students, teachers and parents. Home of NotaPerfecta and the company website.</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/Neko-Game-Studios"><img src="https://github.com/Neko-Game-Studios.png?size=96" width="48" align="left" alt="Neko Game Studios avatar"></a>
-      <b><a href="https://github.com/Neko-Game-Studios">Neko Game Studios</a></b><br>
-      <sub>Small game and side-project crew: browser games like Final Grade: Hacked and the Kizuna AI agent.</sub>
-    </td>
-  </tr>
-</table>
+<img src="assets/sq-peach.svg" width="12" height="12" alt=""> **[Kizuna](https://github.com/Neko-Game-Studios/Kizuna)**: a personal AI agent you text like a friend. I worked on how it uses its tools.<br>
+<sub>TypeScript, Bun, MCP</sub>
 
-<br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/title-activity-dark.svg">
-  <img alt="Activity" src="assets/title-activity-light.svg" width="100%">
-</picture>
+### Lately
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Kirito-1345/Kirito-1345/output/snake-dark.svg">
-  <img alt="Contribution graph being eaten by a snake" src="https://raw.githubusercontent.com/Kirito-1345/Kirito-1345/output/snake-light.svg" width="100%">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
-  <img alt="Thanks for stopping by" src="assets/footer-light.svg" width="100%">
+  <img alt="My contribution graph, eaten by a snake" src="https://raw.githubusercontent.com/Kirito-1345/Kirito-1345/output/snake-light.svg" width="100%">
 </picture>
