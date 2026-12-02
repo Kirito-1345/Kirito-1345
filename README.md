@@ -14,8 +14,6 @@ Mail: **[juliusbruckner44@gmail.com](mailto:juliusbruckner44@gmail.com)**
 
 ### Things I've built
 
-**On my own**
-
 <img src="assets/sq-blue.svg" width="12" height="12" alt=""> **[CivixX](https://github.com/Kirito-1345/CivixX)**: an interactive map of every place to learn in and around Leipzig. Search an address, get a route, share the exact view as a link. No tracking, no cookies.<br>
 <sub>React, Leaflet, OpenStreetMap</sub>
 
