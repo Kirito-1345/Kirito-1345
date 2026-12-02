@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="230" viewBox="0 0 600 230" role="img" aria-label="Kizuna: Personal AI agent you can text: an interaction agent dispatches tasks to execution agents that use MCP integrations. Contributor at Neko Game Studios.">
+<title>Kizuna: Personal AI agent you can text: an interaction agent dispatches tasks to execution agents that use MCP integrations. Contributor at Neko Game Studios.</title>
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fab387" stop-opacity="0.18"/><stop offset="0.55" stop-color="#fab387" stop-opacity="0"/></linearGradient>
+  <style>.mono { font-family: 'JetBrains Mono', 'Cascadia Code', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; } .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Inter, Arial, sans-serif; }</style>
+</defs>
+<rect x="1" y="1" width="598" height="228" rx="18" fill="#181825" stroke="#313244" stroke-width="1.5"/>
+<rect x="1" y="1" width="598" height="228" rx="18" fill="url(#g)"/>
+<rect x="32" y="1" width="64" height="4" rx="2" fill="#fab387"/>
+<rect x="32" y="30" width="44" height="44" rx="12" fill="#fab387" fill-opacity="0.14"/>
+<circle cx="54" cy="45" r="3.5" fill="none" stroke="#fab387" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="59" r="3.5" fill="none" stroke="#fab387" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="62" cy="59" r="3.5" fill="none" stroke="#fab387" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 48 l-4 8 M56 48 l4 8 M50 59 h8" fill="none" stroke="#fab387" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="92" y="52" class="sans" font-size="23" font-weight="700" fill="#cdd6f4">Kizuna</text>
+<text x="92" y="72" class="mono" font-size="12.5" fill="#6c7086">Neko-Game-Studios/Kizuna</text>
+<path d="M552 46 l10 -10 M554 36 h8 v8" fill="none" stroke="#6c7086" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="110" class="sans" font-size="15" fill="#a6adc8"><tspan x="32" dy="0">Personal AI agent you can text: an interaction agent dispatches</tspan><tspan x="32" dy="22">tasks to execution agents that use MCP integrations. Contributor</tspan><tspan x="32" dy="22">at Neko Game Studios.</tspan></text>
+<rect x="32" y="182" width="70" height="26" rx="13" fill="#fab387" fill-opacity="0.14" stroke="#fab387" stroke-opacity="0.45"/><text x="67" y="199.5" text-anchor="middle" class="mono" font-size="12.5" fill="#fab387">Agents</text><rect x="109.6" y="182" width="47" height="26" rx="13" fill="#fab387" fill-opacity="0.14" stroke="#fab387" stroke-opacity="0.45"/><text x="133" y="199.5" text-anchor="middle" class="mono" font-size="12.5" fill="#fab387">MCP</text><rect x="164.39999999999998" y="182" width="47" height="26" rx="13" fill="#fab387" fill-opacity="0.14" stroke="#fab387" stroke-opacity="0.45"/><text x="188" y="199.5" text-anchor="middle" class="mono" font-size="12.5" fill="#fab387">Bun</text>
+<circle cx="482" cy="195" r="6" fill="#89b4fa"/>
+<text x="494" y="200" class="sans" font-size="13.5" fill="#a6adc8">TypeScript</text>
+</svg>

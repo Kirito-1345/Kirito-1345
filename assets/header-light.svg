@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-label="Kirito: building apps, maps and local-AI tools">
+<title>Kirito: building apps, maps and local-AI tools</title>
+<defs>
+  <linearGradient id="name" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#8839ef"/><stop offset="0.5" stop-color="#ea76cb"/><stop offset="1" stop-color="#1e66f5"/>
+    <animateTransform attributeName="gradientTransform" type="translate" values="-0.25 0;0.25 0;-0.25 0" dur="9s" repeatCount="indefinite"/>
+  </linearGradient>
+  <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="55"/></filter>
+  <filter id="shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#dce0e8" flood-opacity="0.55"/></filter>
+  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#bcc0cc" opacity="0.55"/></pattern>
+  <clipPath id="frame"><rect width="1200" height="340" rx="22"/></clipPath>
+  <style>
+    .mono { font-family: 'JetBrains Mono', 'Cascadia Code', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+    .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Inter, Arial, sans-serif; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+</defs>
+<g clip-path="url(#frame)">
+  <rect width="1200" height="340" fill="#eff1f5"/>
+  <rect width="1200" height="340" fill="url(#dots)"/>
+  <g filter="url(#blur)" opacity="0.22">
+    <circle cx="180" cy="80" r="150" fill="#8839ef"><animate attributeName="cx" values="180;300;180" dur="14s" repeatCount="indefinite"/></circle>
+    <circle cx="520" cy="300" r="130" fill="#1e66f5"><animate attributeName="cy" values="300;220;300" dur="11s" repeatCount="indefinite"/></circle>
+    <circle cx="1050" cy="60" r="140" fill="#ea76cb"><animate attributeName="cx" values="1050;930;1050" dur="16s" repeatCount="indefinite"/></circle>
+    <circle cx="900" cy="330" r="110" fill="#179299"/>
+  </g>
+
+  <!-- left: identity -->
+  <g class="sans">
+    <rect x="70" y="66" width="168" height="30" rx="15" fill="#ccd0da" opacity="0.85"/>
+    <circle cx="90" cy="81" r="5" fill="#40a02b"><animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/></circle>
+    <text x="104" y="86" class="mono" font-size="13" fill="#6c6f85">@Kirito-1345</text>
+    <text x="66" y="178" font-size="92" font-weight="800" letter-spacing="-3" fill="url(#name)">Kirito</text>
+    <text x="72" y="222" font-size="22" fill="#4c4f69">Building apps, maps &amp; local-AI tools.</text>
+    <text x="72" y="254" font-size="16" fill="#6c6f85">Student dev · React · TypeScript · Rust/Tauri · Python</text>
+    <g transform="translate(72 278)">
+      <rect width="10" height="10" rx="2" fill="#8839ef"/><rect x="16" width="10" height="10" rx="2" fill="#ea76cb"/>
+      <rect x="32" width="10" height="10" rx="2" fill="#fe640b"/><rect x="48" width="10" height="10" rx="2" fill="#df8e1d"/>
+      <rect x="64" width="10" height="10" rx="2" fill="#40a02b"/><rect x="80" width="10" height="10" rx="2" fill="#179299"/>
+      <rect x="96" width="10" height="10" rx="2" fill="#1e66f5"/><rect x="112" width="10" height="10" rx="2" fill="#7287fd"/>
+    </g>
+  </g>
+
+  <!-- right: terminal -->
+  <g filter="url(#shadow)">
+    <rect x="650" y="40" width="500" height="262" rx="14" fill="#e6e9ef" stroke="#ccd0da"/>
+  </g>
+  <path d="M650 54 a14 14 0 0 1 14 -14 h472 a14 14 0 0 1 14 14 v20 h-500 z" fill="#dce0e8"/>
+  <circle cx="672" cy="57" r="6" fill="#d20f39"/>
+  <circle cx="692" cy="57" r="6" fill="#df8e1d"/>
+  <circle cx="712" cy="57" r="6" fill="#40a02b"/>
+  <text x="900.0" y="62" text-anchor="middle" class="mono" font-size="12" fill="#8c8fa1">kirito@neko: ~</text>
+  <clipPath id="c0"><rect x="674" y="92" height="22" width="0"><animate attributeName="width" from="0" to="86" begin="0.60s" dur="0.35s" fill="freeze"/></rect></clipPath><text x="674" y="108" clip-path="url(#c0)" class="mono" font-size="14.5"><tspan fill="#8839ef">~</tspan> <tspan fill="#40a02b">❯</tspan> <tspan fill="#4c4f69">whoami</tspan></text><text x="674" y="127" class="mono" font-size="13.5" fill="#4c4f69" opacity="0">kirito  // dev, tinkerer, ricer<animate attributeName="opacity" from="0" to="1" begin="1.10s" dur="0.25s" fill="freeze"/></text><clipPath id="c1"><rect x="674" y="132" height="22" width="0"><animate attributeName="width" from="0" to="181" begin="1.70s" dur="0.94s" fill="freeze"/></rect></clipPath><text x="674" y="148" clip-path="url(#c1)" class="mono" font-size="14.5"><tspan fill="#8839ef">~</tspan> <tspan fill="#40a02b">❯</tspan> <tspan fill="#4c4f69">cat interests.txt</tspan></text><text x="674" y="167" class="mono" font-size="13.5" fill="#179299" opacity="0">local AI · maps · desktop apps · win11<animate attributeName="opacity" from="0" to="1" begin="2.79s" dur="0.25s" fill="freeze"/></text><clipPath id="c2"><rect x="674" y="172" height="22" width="0"><animate attributeName="width" from="0" to="146" begin="3.39s" dur="0.71s" fill="freeze"/></rect></clipPath><text x="674" y="188" clip-path="url(#c2)" class="mono" font-size="14.5"><tspan fill="#8839ef">~</tspan> <tspan fill="#40a02b">❯</tspan> <tspan fill="#4c4f69">ls ~/projects</tspan></text><text x="674" y="207" class="mono" font-size="13.5" fill="#1e66f5" opacity="0">CivixX  NotaPerfecta  local-ai-chat<animate attributeName="opacity" from="0" to="1" begin="4.25s" dur="0.25s" fill="freeze"/></text><clipPath id="c3"><rect x="674" y="212" height="22" width="0"><animate attributeName="width" from="0" to="120" begin="4.85s" dur="0.55s" fill="freeze"/></rect></clipPath><text x="674" y="228" clip-path="url(#c3)" class="mono" font-size="14.5"><tspan fill="#8839ef">~</tspan> <tspan fill="#40a02b">❯</tspan> <tspan fill="#4c4f69">echo $MOOD</tspan></text><text x="674" y="247" class="mono" font-size="13.5" fill="#ea76cb" opacity="0">=^.^=  shipping things<animate attributeName="opacity" from="0" to="1" begin="5.55s" dur="0.25s" fill="freeze"/></text><text x="674" y="268" class="mono" font-size="14.5" opacity="0"><tspan fill="#8839ef">~</tspan> <tspan fill="#40a02b">❯</tspan><animate attributeName="opacity" from="0" to="1" begin="6.15s" dur="0.1s" fill="freeze"/></text><rect x="708" y="255" width="9" height="17" fill="#4c4f69" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.01;0.5;0.51" dur="1.05s" begin="6.15s" repeatCount="indefinite"/></rect>
+</g>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="230" viewBox="0 0 600 230" role="img" aria-label="local-ai-chat: Multimodal chat frontend for LM Studio: streaming replies, image uploads and local speech-to-text with Whisper. Runs fully on your own machine.">
+<title>local-ai-chat: Multimodal chat frontend for LM Studio: streaming replies, image uploads and local speech-to-text with Whisper. Runs fully on your own machine.</title>
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#94e2d5" stop-opacity="0.18"/><stop offset="0.55" stop-color="#94e2d5" stop-opacity="0"/></linearGradient>
+  <style>.mono { font-family: 'JetBrains Mono', 'Cascadia Code', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; } .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Inter, Arial, sans-serif; }</style>
+</defs>
+<rect x="1" y="1" width="598" height="228" rx="18" fill="#181825" stroke="#313244" stroke-width="1.5"/>
+<rect x="1" y="1" width="598" height="228" rx="18" fill="url(#g)"/>
+<rect x="32" y="1" width="64" height="4" rx="2" fill="#94e2d5"/>
+<rect x="32" y="30" width="44" height="44" rx="12" fill="#94e2d5" fill-opacity="0.14"/>
+<path d="M44 44 h20 a2 2 0 0 1 2 2 v11 a2 2 0 0 1 -2 2 h-12 l-6 5 v-5 h-2 a2 2 0 0 1 -2 -2 v-11 a2 2 0 0 1 2 -2 z" fill="none" stroke="#94e2d5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M49 51 h0 M54 51 h0 M59 51 h0" stroke="#94e2d5" stroke-width="3" stroke-linecap="round"/>
+<text x="92" y="52" class="sans" font-size="23" font-weight="700" fill="#cdd6f4">local-ai-chat</text>
+<text x="92" y="72" class="mono" font-size="12.5" fill="#6c7086">Kirito-1345/local-ai-chat</text>
+<path d="M552 46 l10 -10 M554 36 h8 v8" fill="none" stroke="#6c7086" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="110" class="sans" font-size="15" fill="#a6adc8"><tspan x="32" dy="0">Multimodal chat frontend for LM Studio: streaming replies, image</tspan><tspan x="32" dy="22">uploads and local speech-to-text with Whisper. Runs fully on</tspan><tspan x="32" dy="22">your own machine.</tspan></text>
+<rect x="32" y="182" width="70" height="26" rx="13" fill="#94e2d5" fill-opacity="0.14" stroke="#94e2d5" stroke-opacity="0.45"/><text x="67" y="199.5" text-anchor="middle" class="mono" font-size="12.5" fill="#94e2d5">Gradio</text><rect x="109.6" y="182" width="77" height="26" rx="13" fill="#94e2d5" fill-opacity="0.14" stroke="#94e2d5" stroke-opacity="0.45"/><text x="148" y="199.5" text-anchor="middle" class="mono" font-size="12.5" fill="#94e2d5">Whisper</text><rect x="194.79999999999998" y="182" width="92" height="26" rx="13" fill="#94e2d5" fill-opacity="0.14" stroke="#94e2d5" stroke-opacity="0.45"/><text x="241" y="199.5" text-anchor="middle" class="mono" font-size="12.5" fill="#94e2d5">LM Studio</text>
+<circle cx="482" cy="195" r="6" fill="#74c7ec"/>
+<text x="494" y="200" class="sans" font-size="13.5" fill="#a6adc8">Python</text>
+</svg>
