@@ -34,6 +34,10 @@ Mail: **[juliusbruckner44@gmail.com](mailto:juliusbruckner44@gmail.com)**
 ### Lately
 
 <!-- recent:start (updated automatically by .github/workflows/snake.yml) -->
+- **[CivixX](https://github.com/Kirito-1345/CivixX)**: Info Projekt <sub>pushed 23 Oct 2026</sub>
+- **[CivixX-Map](https://github.com/Kirito-1345/CivixX-Map)** <sub>pushed 4 Oct 2026</sub>
+- **[win11-config](https://github.com/Kirito-1345/win11-config)**: Glass Windows 11 config with catpuccin mocha <sub>pushed 26 May 2026</sub>
+- **[local-ai-chat](https://github.com/Kirito-1345/local-ai-chat)**: Gradio-based chat frontend with multimodal support, communicating via LM Studio's OpenAI-compatible REST API. Supports streaming, full conversation history, Base64-encoded image uploads, and local speech-to-text via Whisper <sub>pushed 24 Apr 2026</sub>
 <!-- recent:end -->
 
 <picture>
