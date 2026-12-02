@@ -1,2 +1,0 @@
-# kiri
-profile
