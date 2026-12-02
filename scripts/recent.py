@@ -39,9 +39,7 @@ def render(repos):
             continue
         d = datetime.strptime(r["pushed_at"][:10], "%Y-%m-%d")
         when = f"{d.day} {MONTHS[d.month - 1]} {d.year}"
-        desc = (r.get("description") or "").strip().rstrip(".")
-        tail = f": {desc}" if desc else ""
-        lines.append(f"- **[{r['name']}]({r['html_url']})**{tail} <sub>pushed {when}</sub>")
+        lines.append(f"- **[{r['name']}]({r['html_url']})** <sub>pushed {when}</sub>")
         if len(lines) == LIMIT:
             break
     return "\n".join(lines)
