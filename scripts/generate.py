@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the profile README images, matching kirito-1345.github.io.
+"""Builds the profile README images.
 
     pip install fonttools brotli
     python3 scripts/generate.py      -> writes assets/*.svg
@@ -43,7 +43,6 @@ INFO = [  # (key, key colour, value)
     ("now", "pink", "CivixX, a map of every place to learn in Leipzig"),
     ("stack", "lavender", "React, TypeScript, Rust with Tauri, Python"),
     ("crews", "peach", "Gerda Hilft, Neko Game Studios"),
-    ("web", "mauve", "kirito-1345.github.io"),
     ("mail", "green", "juliusbruckner44@gmail.com"),
 ]
 SQUARE_HEX = {"blue": "#89b4fa", "teal": "#94e2d5", "pink": "#f5c2e7",

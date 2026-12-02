@@ -1,18 +1,15 @@
 <!-- Profile README for github.com/Kirito-1345. Regenerate the header with: python3 scripts/generate.py -->
 
-<a href="https://kirito-1345.github.io">
-  <picture>
+<picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
     <img alt="kiri@neko: I build tools that keep your data on your machine." src="assets/header-light.svg" width="100%">
-  </picture>
-</a>
+</picture>
 
 ### Hey, I'm Kiri =^.^=
 
 I build tools that keep your data on your machine: interactive maps, desktop apps with Tauri, and chat windows for local AI.
 When I'm not coding, I'm tweaking my Windows setup until it looks just right.
 
-Website: **[kirito-1345.github.io](https://kirito-1345.github.io)**<br>
 Mail: **[juliusbruckner44@gmail.com](mailto:juliusbruckner44@gmail.com)**
 
 ### Things I've built
@@ -25,7 +22,7 @@ Mail: **[juliusbruckner44@gmail.com](mailto:juliusbruckner44@gmail.com)**
 <img src="assets/sq-teal.svg" width="12" height="12" alt=""> **[local-ai-chat](https://github.com/Kirito-1345/local-ai-chat)**: a chat window for the language models on your own computer. Talk to it, drop in images, and nothing leaves your machine.<br>
 <sub>Python, Gradio, LM Studio, Whisper</sub>
 
-<img src="assets/sq-pink.svg" width="12" height="12" alt=""> **[win11-config](https://github.com/Kirito-1345/win11-config)**: my Windows 11 setup in Catppuccin Mocha, the same colors as this page, with a guide to rebuild all of it.<br>
+<img src="assets/sq-pink.svg" width="12" height="12" alt=""> **[win11-config](https://github.com/Kirito-1345/win11-config)**: my Windows 11 setup in Catppuccin Mocha, the same colors as this profile, with a guide to rebuild all of it.<br>
 <sub>Windhawk, YASB, Fluent Flyout, fastfetch</sub>
 
 **With [Gerda Hilft](https://github.com/Gerda-Hilft)**, students fixing tech for students, teachers and parents
