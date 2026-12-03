@@ -27,13 +27,13 @@ FLAVORS = {
         base="#1e1e2e", mantle="#181825", crust="#11111b", s0="#313244", s1="#45475a",
         text="#cdd6f4", sub="#a6adc8", rosewater="#f5e0dc", pink="#f5c2e7", mauve="#cba6f7",
         red="#f38ba8", peach="#fab387", yellow="#f9e2af", green="#a6e3a1", sky="#89dceb",
-        lavender="#b4befe", glow_a=("#cba6f7", .30), glow_b=("#89b4fa", .20),
+        lavender="#b4befe", logo="#f5c2e7", glow_a=("#cba6f7", .30), glow_b=("#89b4fa", .20),
     ),
     "light": dict(  # Catppuccin Latte, word colors deepened for contrast
         base="#eff1f5", mantle="#e6e9ef", crust="#dce0e8", s0="#ccd0da", s1="#bcc0cc",
         text="#4c4f69", sub="#5c5f77", rosewater="#dc8a78", pink="#a8367f", mauve="#8839ef",
         red="#d20f39", peach="#b0420a", yellow="#df8e1d", green="#2d7a1e", sky="#02709a",
-        lavender="#4a5cc9", glow_a=("#8839ef", .16), glow_b=("#1e66f5", .12),
+        lavender="#4a5cc9", logo="#ea76cb", glow_a=("#8839ef", .16), glow_b=("#1e66f5", .12),
     ),
 }
 
@@ -92,32 +92,32 @@ def chevron(x, y, color):
 
 
 def header(t, font_uri, rows):
-    W, H = 1200, 540
-    tx, ty, tw, th = 40, 36, 1120, 468
-    bx = tx + 44
+    W, H = 960, 440  # narrow canvas, so phones scale it down less
+    tx, ty, tw, th = 20, 20, 920, 400
+    bx = tx + 36
     type_start, type_dur = 0.3, 0.45
     out_start = type_start + type_dur + 0.15
     done = out_start + 0.6
 
-    S = 6.4  # dot pitch of the logo
-    lx, ly = bx, 150
+    S = 5.0  # dot pitch of the logo
+    lx, ly = bx, 128
     logo = []
     for y, xs in rows:
         d = out_start + y * 0.012
-        circles = "".join(f'<circle cx="{lx + x*S + S/2:.1f}" cy="{ly + y*S + S/2:.1f}" r="2.35"/>' for x in xs)
+        circles = "".join(f'<circle cx="{lx + x*S + S/2:.1f}" cy="{ly + y*S + S/2:.1f}" r="1.85"/>' for x in xs)
         logo.append(f'<g opacity="0">{circles}<animate attributeName="opacity" to="1" begin="{d:.2f}s" dur="0.2s" fill="freeze"/></g>')
 
-    ix = 390
+    ix = 272
     info = []
     for i, (k, col, v) in enumerate(INFO):
-        y = 300 + i * 40
+        y = 248 + i * 37
         d = out_start + 0.1 + i * 0.07
-        info.append(f'<g opacity="0"><text x="{ix}" y="{y}" font-size="27"><tspan fill="{t[col]}" font-weight="700">{k}</tspan>'
-                    f'<tspan x="{ix + 110}" fill="{t["text"]}">{escape(v)}</tspan></text>'
+        info.append(f'<g opacity="0"><text x="{ix}" y="{y}" font-size="26"><tspan fill="{t[col]}" font-weight="700">{k}</tspan>'
+                    f'<tspan x="{ix + 100}" fill="{t["text"]}">{escape(v)}</tspan></text>'
                     f'<animate attributeName="opacity" to="1" begin="{d:.2f}s" dur="0.01s" fill="freeze"/></g>')
 
-    sy = 300 + len(INFO) * 40 - 14
-    swatches = "".join(f'<rect x="{ix + i*40}" y="{sy}" width="32" height="17" rx="3" fill="{t[c]}"/>'
+    sy = 248 + len(INFO) * 37 - 17
+    swatches = "".join(f'<rect x="{ix + i*36}" y="{sy}" width="29" height="15" rx="3" fill="{t[c]}"/>'
                        for i, c in enumerate(["rosewater", "pink", "mauve", "red", "peach", "yellow", "green", "sky"]))
     ga, gb = t["glow_a"], t["glow_b"]
     label = "kiri@neko, fastfetch. " + ". ".join(f"{k}: {v}" for k, _, v in INFO) + "."
@@ -130,14 +130,14 @@ def header(t, font_uri, rows):
   </style>
   <radialGradient id="ga"><stop offset="0" stop-color="{ga[0]}" stop-opacity="{ga[1]}"/><stop offset="1" stop-color="{ga[0]}" stop-opacity="0"/></radialGradient>
   <radialGradient id="gb"><stop offset="0" stop-color="{gb[0]}" stop-opacity="{gb[1]}"/><stop offset="1" stop-color="{gb[0]}" stop-opacity="0"/></radialGradient>
-  <clipPath id="frame"><rect width="{W}" height="{H}" rx="20"/></clipPath>
-  <clipPath id="typed"><rect x="{bx + 36}" y="{ty + 58}" height="32" width="0"><animate attributeName="width" to="130" begin="{type_start}s" dur="{type_dur}s" fill="freeze"/></rect></clipPath>
+  <clipPath id="frame"><rect width="{W}" height="{H}" rx="18"/></clipPath>
+  <clipPath id="typed"><rect x="{bx + 36}" y="{ty + 58}" height="30" width="0"><animate attributeName="width" to="125" begin="{type_start}s" dur="{type_dur}s" fill="freeze"/></rect></clipPath>
   <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#11111b" flood-opacity="0.35"/></filter>
 </defs>
 <g clip-path="url(#frame)">
   <rect width="{W}" height="{H}" fill="{t["base"]}"/>
-  <ellipse cx="150" cy="60" rx="520" ry="360" fill="url(#ga)"/>
-  <ellipse cx="1120" cy="200" rx="460" ry="340" fill="url(#gb)"/>
+  <ellipse cx="120" cy="50" rx="420" ry="300" fill="url(#ga)"/>
+  <ellipse cx="930" cy="170" rx="380" ry="280" fill="url(#gb)"/>
 
   <g filter="url(#sh)"><rect x="{tx}" y="{ty}" width="{tw}" height="{th}" rx="14" fill="{t["mantle"]}" fill-opacity="0.86" stroke="{t["s1"]}" stroke-opacity="0.7"/></g>
   <path d="M{tx} {ty+14} a14 14 0 0 1 14 -14 h{tw-28} a14 14 0 0 1 14 14 v26 h-{tw} z" fill="{t["crust"]}" fill-opacity="0.75"/>
@@ -148,24 +148,24 @@ def header(t, font_uri, rows):
     <path d="M{tx+tw-36} {ty+14} l11 11 M{tx+tw-25} {ty+14} l-11 11"/>
   </g>
 
-  <text x="{bx}" y="{ty+82}" font-size="18.5" fill="{t["mauve"]}">~</text>
-  {chevron(bx + 20, ty + 76, t["green"])}
-  <text x="{bx + 38}" y="{ty+82}" font-size="18.5" fill="{t["text"]}" clip-path="url(#typed)">fastfetch</text>
+  <text x="{bx}" y="{ty+78}" font-size="19" fill="{t["mauve"]}">~</text>
+  {chevron(bx + 20, ty + 72, t["green"])}
+  <text x="{bx + 38}" y="{ty+78}" font-size="19" fill="{t["text"]}" clip-path="url(#typed)">fastfetch</text>
 
-  <g fill="{t["pink"]}">{"".join(logo)}</g>
+  <g fill="{t["logo"]}">{"".join(logo)}</g>
 
   <g opacity="0">
-    <text x="{ix - 4}" y="226" font-size="78" font-weight="800" letter-spacing="-1"><tspan fill="{t["pink"]}">{TITLE[0]}</tspan><tspan fill="{t["text"]}">{TITLE[1]}</tspan><tspan fill="{t["sky"]}">{TITLE[2]}</tspan></text>
-    <path d="M{ix} 248 h{9*46}" stroke="{t["s1"]}" stroke-width="2.5" stroke-dasharray="28 18"/>
+    <text x="{ix - 3}" y="190" font-size="70" font-weight="800" letter-spacing="-1"><tspan fill="{t["pink"]}">{TITLE[0]}</tspan><tspan fill="{t["text"]}">{TITLE[1]}</tspan><tspan fill="{t["sky"]}">{TITLE[2]}</tspan></text>
+    <path d="M{ix} 210 h{9*42}" stroke="{t["s1"]}" stroke-width="2.5" stroke-dasharray="26 16"/>
     <animate attributeName="opacity" to="1" begin="{out_start:.2f}s" dur="0.01s" fill="freeze"/>
   </g>
   {"".join(info)}
   <g opacity="0">{swatches}<animate attributeName="opacity" to="1" begin="{out_start + 0.55:.2f}s" dur="0.01s" fill="freeze"/></g>
 
   <g opacity="0">
-    <text x="{bx}" y="{ty+th-32}" font-size="18.5" fill="{t["mauve"]}">~</text>
-    {chevron(bx + 20, ty + th - 38, t["green"])}
-    <rect x="{bx + 38}" y="{ty+th-50}" width="11" height="22" fill="{t["text"]}">
+    <text x="{bx}" y="{ty+th-28}" font-size="19" fill="{t["mauve"]}">~</text>
+    {chevron(bx + 20, ty + th - 34, t["green"])}
+    <rect x="{bx + 38}" y="{ty+th-46}" width="11" height="22" fill="{t["text"]}">
       <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1.05s" begin="{done:.2f}s" repeatCount="indefinite"/>
     </rect>
     <animate attributeName="opacity" to="1" begin="{done:.2f}s" dur="0.01s" fill="freeze"/>

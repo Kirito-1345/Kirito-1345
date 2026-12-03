@@ -28,7 +28,7 @@ Mail: **[juliusbruckner44@gmail.com](mailto:juliusbruckner44@gmail.com)**
 <img src="assets/sq-green.svg" width="12" height="12" alt=""> **[Final Grade: Hacked](https://github.com/Neko-Game-Studios/FinalGradeHacked)**, with [Neko Game Studios](https://github.com/Neko-Game-Studios), my game crew: a text adventure about fixing your grades, by studying or by breaking into the school's system.<br>
 <sub>React, TypeScript, Tailwind CSS</sub>
 
-<img src="assets/sq-peach.svg" width="12" height="12" alt=""> **[Kizuna](https://github.com/Neko-Game-Studios/Kizuna)**, with [Neko Game Studios](https://github.com/Neko-Game-Studios): a personal AI agent you text like a friend. I worked on how it uses its tools.<br>
+<img src="assets/sq-peach.svg" width="12" height="12" alt=""> **[Kizuna](https://github.com/Neko-Game-Studios/Kizuna)**, same crew: a personal AI agent you text like a friend. I worked on how it uses its tools.<br>
 <sub>TypeScript, Bun, MCP</sub>
 
 ### Lately
