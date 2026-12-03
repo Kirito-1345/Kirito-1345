@@ -34,10 +34,10 @@ Mail: **[juliusbruckner44@gmail.com](mailto:juliusbruckner44@gmail.com)**
 ### Lately
 
 <!-- recent:start (updated automatically by .github/workflows/snake.yml) -->
+- **[Stamba-website](https://github.com/Kirito-1345/Stamba-website)** <sub>pushed 2 Dec 2026</sub>
 - **[CivixX](https://github.com/Kirito-1345/CivixX)** <sub>pushed 23 Oct 2026</sub>
 - **[CivixX-Map](https://github.com/Kirito-1345/CivixX-Map)** <sub>pushed 4 Oct 2026</sub>
 - **[win11-config](https://github.com/Kirito-1345/win11-config)** <sub>pushed 26 May 2026</sub>
-- **[local-ai-chat](https://github.com/Kirito-1345/local-ai-chat)** <sub>pushed 24 Apr 2026</sub>
 <!-- recent:end -->
 
 <picture>
