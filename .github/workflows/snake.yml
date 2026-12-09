@@ -7,16 +7,17 @@ on:
   push:
     branches: [main]
 
-permissions:
-  contents: write
+permissions: {}
 
 jobs:
   snake:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: write # pushes the SVGs to the output branch
     steps:
       - name: Generate snake SVGs (Catppuccin Mocha / Latte)
-        uses: Platane/snk@v3
+        uses: Platane/snk@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
@@ -24,7 +25,7 @@ jobs:
             dist/snake-light.svg?palette=github-light&color_snake=#8839ef&color_dots=#dce0e8,#d3bdf6,#b892f3,#a070f1,#8839ef&color_background=#eff1f5
 
       - name: Push to the output branch
-        uses: crazy-max/ghaction-github-pages@v4
+        uses: crazy-max/ghaction-github-pages@80cf0dddcbee30a0e5f9da6af0402c3aef8d1856 # v5.1.0
         with:
           target_branch: output
           build_dir: dist
@@ -36,8 +37,10 @@ jobs:
     # Commits made with GITHUB_TOKEN do not trigger this workflow again.
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: write # commits the updated README
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Update recently pushed repos
         run: python3 scripts/recent.py
@@ -54,4 +57,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md
           git commit -m "Update recent repos"
-          git push
+          # Another push (e.g. a manual edit) may have landed since checkout.
+          for attempt in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            sleep $((attempt * 5))
+          done
+          exit 1
