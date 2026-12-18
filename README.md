@@ -34,10 +34,10 @@ Mail: **[juliusbruckner44@gmail.com](mailto:juliusbruckner44@gmail.com)**
 ### Lately
 
 <!-- recent:start (updated automatically by .github/workflows/snake.yml) -->
-- **[helsinki-1975](https://github.com/Kirito-1345/helsinki-1975)** <sub>pushed 17 Dec 2026</sub>
+- **[afghanistan-1979](https://github.com/Kirito-1345/afghanistan-1979)** <sub>pushed 18 Dec 2026</sub>
+- **[helsinki-1975](https://github.com/Kirito-1345/helsinki-1975)** <sub>pushed 18 Dec 2026</sub>
 - **[win11-config](https://github.com/Kirito-1345/win11-config)** <sub>pushed 9 Dec 2026</sub>
 - **[local-ai-chat](https://github.com/Kirito-1345/local-ai-chat)** <sub>pushed 9 Dec 2026</sub>
-- **[CivixX-Map](https://github.com/Kirito-1345/CivixX-Map)** <sub>pushed 9 Dec 2026</sub>
 <!-- recent:end -->
 
 <picture>
